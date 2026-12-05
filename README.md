@@ -19,6 +19,22 @@ python -m pip install -r requirements.txt
 python farmer_sync.py --product "Product Details XL.xls" --farmer "Farmer Extract XL.xls" --out-dir output -v
 ```
 
+## Input files (not included in this repo)
+
+The Excel files are excluded via `.gitignore` because they contain business pricing and stock data.
+Supply your own two files:
+
+| File | Expected content |
+|---|---|
+| Product catalogue | One row per pack variant. Needs columns for parent product name, price, MRP and stock (default names: `parent_product_name`, `child_product_name`, `price`, `mrp_price`, `stock`, `quantity`, `unit`). |
+| Farmer extract | One row per product. Needs product name, delivered quantity, unit, pack size, sale price and MRP (default headers: `Product name`, `Delivered Qnty`, `Unit`, `Pack Size`, `Count of Pack`, `Sale Price`, `MRP`). |
+
+Both can be `.xlsx` or `.xls`. Column names are matched flexibly, and the accepted aliases can be
+edited in `config.json` if your headers differ.
+
+Always pass the **original** product file as input, never a previously generated `_Updated.xlsx`,
+or the same delivery will be added to stock twice.
+
 Outputs in `output/`:
 * `<product>_Updated.xlsx` – the updated catalogue (same layout as the input)
 * `Match_Report.xlsx` – sheets: **Summary, Updated** (old → new for every change), **Manual Review**, **Unmatched**, **Warnings**
