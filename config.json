@@ -1,0 +1,66 @@
+{
+  "_comment": "Edit this file to tune behaviour; no code changes needed.",
+
+  "thresholds": {
+    "accept": 0.85,
+    "review": 0.55,
+    "min_margin": 0.08,
+    "fuzzy_token": 0.84,
+    "pack_tolerance": 0.05
+  },
+
+  "stock_mode": "packs",
+  "stock_mode_help": "'packs' = add Count of Pack (Delivered / Pack Size) because catalogue stock is counted per pack variant. 'delivered' = add the raw Delivered Quantity literally.",
+
+  "farmer_columns": {
+    "name":      ["product name", "product", "item name", "name"],
+    "category":  ["product category", "category"],
+    "delivered": ["delivered qnty", "delivered quantity", "delivered qty", "delivered"],
+    "unit":      ["unit", "uom"],
+    "pack_size": ["pack size", "pack"],
+    "pack_count":["count of pack", "no of packs", "pack count"],
+    "sale_price":["sale price", "selling price", "price"],
+    "mrp":       ["mrp", "mrp price", "max retail price"]
+  },
+  "product_columns": {
+    "parent":   ["parent_product_name", "parent product name", "product name"],
+    "child":    ["child_product_name", "child product name", "variant"],
+    "item_code":["item_code", "item code", "sku"],
+    "price":    ["price", "sale price", "sale_price"],
+    "mrp":      ["mrp_price", "mrp"],
+    "stock":    ["stock", "stock quantity", "stock_quantity"],
+    "quantity": ["quantity", "qty", "pack_quantity"],
+    "unit":     ["unit", "uom"],
+    "category": ["category"],
+    "subcategory": ["sub-category", "sub category", "subcategory"],
+    "status":   ["status"]
+  },
+
+  "stopwords": ["natural", "naturally", "organic", "fresh", "grown", "ripen", "ripe", "the", "of", "for", "from",
+                "with", "and", "pre", "order", "till", "night", "day", "after", "delivery", "tue", "fri", "mon",
+                "wed", "thu", "sat", "sun", "approx", "desi", "pc", "pcs", "piece", "pieces", "kg", "gm", "g",
+                "gram", "grams", "ltr", "ml", "bundle", "punnet", "pack"],
+
+  "weak_tokens": {"leaf": 0.3, "green": 0.6, "whole": 0.5, "local": 0.5},
+
+  "synonyms": {
+    "spinach":     ["palak", "paalak"],
+    "cauliflower": ["gobi", "gobhi", "phoolgobi", "phool gobi", "phulkopi", "flower cabbage"],
+    "coriander":   ["dhania", "cilantro"],
+    "mint":        ["pudina", "pudhina"],
+    "okra":        ["bhindi", "lady finger", "ladyfinger", "ladies finger"],
+    "brinjal":     ["eggplant", "aubergine", "baingan"],
+    "capsicum":    ["bell pepper", "shimla mirch"],
+    "papaya":      ["papita"],
+    "beetroot":    ["beet", "chukandar"],
+    "potato":      ["aloo"],
+    "tomato":      ["tamatar"],
+    "onion":       ["pyaz", "pyaaz"],
+    "lettuce":     ["salad leaf"]
+  },
+
+  "produce_categories": ["Veggies & Fruits", "Mangoes", "Fresh Baskets"],
+  "neutral_categories": ["Not Used", ""],
+  "farmer_produce_categories": ["vegetables", "leafy vegetables", "salads", "fruits", "herbs", "exotic vegetables"],
+  "non_produce_penalty": 0.25
+}
